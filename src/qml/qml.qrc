@@ -8,5 +8,9 @@
 		<file>AButton.qml</file>
 		<file>MenuIntButton.qml</file>
 		<file>NewGame.qml</file>
+		<file>icons/fly1.svg</file>
+		<file>icons/fly2.svg</file>
+		<file>icons/fly3.svg</file>
+		<file>icons/fly4.svg</file>
 	</qresource>
 </RCC>

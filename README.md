@@ -57,3 +57,41 @@ T - степень врождённой тупости мух.
 GUI программы: QML.
 
 Система сборки: CMake.
+
+## Сборка
+
+### Linux
+
+```
+./make_ninja_project.sh
+```
+
+Нужны: CMake, Ninja, компилятор C++17, Qt 5 (Widgets, QML, Quick, Quick Controls 2), Boost (filesystem, log).
+
+### Windows
+
+Нужны:
+- Visual Studio 2022 с нагрузкой Desktop development with C++
+- CMake и Ninja
+- Qt 5.15.2 MSVC 64-bit (`msvc2019_64`)
+- Boost, собранный под MSVC x64 (filesystem, log и их зависимости)
+
+Из корня репозитория:
+
+```
+powershell -ExecutionPolicy Bypass -File .\build_windows.ps1
+```
+
+Скрипт ищет Qt в `C:\tools\Qt`, `C:\Qt` и `%USERPROFILE%\Qt`, Boost — в `BOOST_ROOT` и `C:\tools`. Пути можно задать явно:
+
+```
+powershell -ExecutionPolicy Bypass -File .\build_windows.ps1 -QtRoot C:\tools\Qt\5.15.2\msvc2019_64 -BoostRoot C:\tools\boost-1.93.0-msvc-x64 -Config Debug -Run
+```
+
+Вручную, из командной строки Visual Studio x64:
+
+```
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="C:\tools\Qt\5.15.2\msvc2019_64;C:\tools\boost-1.93.0-msvc-x64"
+cmake --build build
+```
+

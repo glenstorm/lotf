@@ -1,11 +1,13 @@
-
-import Qt.labs.settings 1.0
 import QtQuick 2.7
 import QtQuick.Controls 2.2
 
 Component {
 	Rectangle {
 		color: "#bae1ff"
+
+		function openNewGame() {
+			mainStack.push(newGame)
+		}
 
 		Column {
 			anchors.horizontalCenter: parent.horizontalCenter
@@ -31,18 +33,11 @@ Component {
 
 		NewGame {
 			id: newGame
+			objectName: "newGame"
 		}
 
 		Credits {
 			id: credits
-		}
-
-		Settings {
-			id: settings
-
-			property string sideOfSquare: "100"
-			property string flyCapacity: "0"
-			property string flyStupidity: "300"
 		}
 	}
 }
