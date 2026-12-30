@@ -13,14 +13,21 @@ Window {
 
 		StackView {
 			id: mainStack
+			objectName: "mainStack"
 			initialItem: mainMenu
 			anchors.fill: parent
 		}
 
 		MainMenu {
 			id: mainMenu
+			objectName: "mainMenu"
 		}
 	}
+
+	width: 1280
+	height: 800
+	minimumWidth: 960
+	minimumHeight: 640
 
 	Component.onCompleted: {
 		mainWindow.showFullScreen();

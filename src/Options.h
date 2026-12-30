@@ -9,6 +9,7 @@ private:
 	unsigned int flyCapacity_;
 	unsigned int flyStupidity_;
 	unsigned int sideOfSquare_;
+	unsigned int flyCount_;
 public:
 	typedef std::shared_ptr<Options> Ptr;
 
@@ -22,6 +23,9 @@ public:
 
 	void sideOfSquare(unsigned int);
 	unsigned int sideOfSquare() const;
+
+	void flyCount(unsigned int);
+	unsigned int flyCount() const;
 };
 
 #endif
